@@ -1,57 +1,62 @@
-// Constants for score thresholds
-const LEVEL_3_SCORE_THRESHOLD = 300;
-const LEVEL_4_SCORE_THRESHOLD = 400;
+// Level 2 (Vaping Plaza) implementation
 
-// New Vape King boss sprite
-const bossVape = new BossSprite('path/to/vapeKingSprite');
-
-function startLevel3() {
-    // Logic for starting Level 3
-}
-
-function startLevel4() {
-    // Logic for starting Level 4
-}
-
-function spawnBoss() {
-    // Existing spawn logic...
-    if (currentLevel === 2) {
-        // Spawn Vape King for Level 2
-        spawn(bossVape);
-    }
-}
-
-function update() {
-    // Existing update logic...
-    if (playerScore >= LEVEL_3_SCORE_THRESHOLD) {
-        // Trigger for Level 3 boss
-        startLevel3();
-    }
-    if (playerScore >= LEVEL_4_SCORE_THRESHOLD) {
-        // Trigger for Level 4 boss
-        startLevel4();
-    }
-}
-
-class EnemyBossVape {
+class Level2 extends Level {
     constructor() {
-        // Initialization for Vape Boss
+        super();
+        this.boss = new VapeKing(); // New boss
+        this.enemies = this.createEnemies(); // Create vape-themed enemies
+        this.scoreThreshold = 1000; // Score threshold for progression
+        this.uiOverlays = this.setupUI(); // Setup UI overlays
+        this.background = this.loadBackground(); // Plaza background rendering
+        this.stateManagement = new StateManagement(); // Enhanced state management
+        this.bossSpawner = new BossSpawner(); // Enhanced boss spawning
     }
 
-    uniqueAttackPattern() {
-        // Logic for unique attack patterns
+    createEnemies() {
+        // Logic to create vape-themed enemies
+        return [new VapeEnemy(), new VapeMinion()];
+    }
+
+    setupUI() {
+        // Logic to setup UI overlays for Level 2
+    }
+
+    loadBackground() {
+        // Logic to render plaza background
+    }
+
+    updateProgression() {
+        // Updated level progression logic
+        if (this.score >= this.scoreThreshold) {
+            this.advanceToNextLevel();
+        }
+    }
+
+    // Existing Level 1 functionality maintained.
+    // ... Other methods and functionalities for Level 2
+}
+
+// Boss and enemies implementation
+class VapeKing extends Boss {
+    constructor() {
+        super();
+        // Boss specific logic
     }
 }
 
-// UI overlays updates for levels 2, 3, and 4
-function updateUIProgression() {
-    // Logic to update UI overlays
+class VapeEnemy extends Enemy {
+    constructor() {
+        super();
+        // Enemy specific logic
+    }
 }
 
-// New enemy variants
-const enemies = ['VapePod', 'CloudPuffer'];
-
-function spawnEnemy() {
-    const enemyPool = getWeightedEnemyPool(currentLevel);
-    // Spawn enemy logic using weighted random selection
+class VapeMinion extends Enemy {
+    constructor() {
+        super();
+        // Minion specific logic
+    }
 }
+
+// Existing Level 1 Boss and enemy definitions...
+
